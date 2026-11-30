@@ -12,7 +12,7 @@ export const headerMenu = [
     customClass: 'nav-item dropdown',
     customChildren: false,
     children: [
-      { title: 'about1', type: 'link', path: '/' },
+      { title: 'about1', type: 'link', path: '/about-us' },
       { title: 'about2', type: 'link', path: '/' },
       // { title: 'about', type: 'link', path: '/' },
       // { title: 'about', type: 'link', path: '/' },
