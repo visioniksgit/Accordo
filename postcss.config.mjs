@@ -38,6 +38,7 @@ export default {
                             /^lenis/,
                             /^aos/,
                             /^data-aos/,
+
                             /^dark/,
                             /^rtl/,
                             /^theme-color/,
