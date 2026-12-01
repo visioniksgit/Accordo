@@ -22,9 +22,9 @@ import {
 import useDebounce from '../../../../utils/hooks/useDebounce';
 import {
   extractPincodeFromText,
-  isPincodeServiceable,
   reverseGeocodeWithPincode,
 } from '../../../../utils/locationServiceability';
+import { checkPincodeServiceability } from '../../../../api/delivery.api';
 
 // ─────────────────────────────────────────────────────────────
 // Inner modal (needs GoogleMapsProvider above it in tree)
@@ -45,6 +45,7 @@ const HeaderLocationModalInner = ({
   const [gpsError, setGpsError] = useState('');
   const [notServiceableMsg, setNotServiceableMsg] = useState('');
   const [checkingPlaceId, setCheckingPlaceId] = useState(null);
+  const [checkingSavedKey, setCheckingSavedKey] = useState(null);
   const searchInputRef = useRef(null);
 
   // Debounce search so we don't fire on every keystroke
@@ -69,6 +70,7 @@ const HeaderLocationModalInner = ({
         setGpsLoading(false);
         setNotServiceableMsg('');
         setCheckingPlaceId(null);
+        setCheckingSavedKey(null);
       }, 300);
       return () => clearTimeout(t);
     }
@@ -119,25 +121,36 @@ const HeaderLocationModalInner = ({
   }, [modal, view, calculatePosition]);
 
   // ── Validate pincode before saving & closing ──
-  const validateAndSelect = ({ address, pincode }) => {
-    if (!pincode) {
+  const validateAndSelect = async ({ address, pincode }) => {
+    const normalizedPincode = String(pincode || '').trim();
+    if (!normalizedPincode) {
       setNotServiceableMsg(
         'Could not detect a pincode for this location. Please pick a more specific street or area.'
       );
       return false;
     }
 
-    if (!isPincodeServiceable(pincode)) {
+    try {
+      const result = await checkPincodeServiceability(normalizedPincode);
+      if (!result?.success || !result?.serviceable) {
+        setNotServiceableMsg(
+          result?.message ||
+            `Not Serviceable: We don't deliver to pincode ${normalizedPincode} yet.`
+        );
+        return false;
+      }
+
+      setNotServiceableMsg('');
+      onSelectLocation?.(address, result.pincode || normalizedPincode);
+      setModal(false);
+      return true;
+    } catch (error) {
       setNotServiceableMsg(
-        `Not Serviceable: We don't deliver to pincode ${pincode} yet. Accordo currently serves only Navi Mumbai.`
+        error?.message ||
+          'Unable to verify delivery serviceability right now. Please try again.'
       );
       return false;
     }
-
-    setNotServiceableMsg('');
-    onSelectLocation?.(address, pincode);
-    setModal(false);
-    return true;
   };
 
   // ── GPS handler ──
@@ -157,7 +170,7 @@ const HeaderLocationModalInner = ({
             latitude,
             longitude
           );
-          validateAndSelect({ address, pincode });
+          await validateAndSelect({ address, pincode });
         } catch {
           setGpsError('Unable to fetch address for your current location. Please search manually.');
         } finally {
@@ -178,8 +191,8 @@ const HeaderLocationModalInner = ({
   };
 
   // ── Select a Places prediction & verify its pincode ──
-  const handleSelectPrediction = (prediction) => {
-    if (checkingPlaceId) return;
+  const handleSelectPrediction = async (prediction) => {
+    if (checkingPlaceId || checkingSavedKey) return;
     setNotServiceableMsg('');
     setGpsError('');
 
@@ -187,7 +200,12 @@ const HeaderLocationModalInner = ({
 
     if (!window.google?.maps?.places) {
       const pincode = extractPincodeFromText(fallbackAddress);
-      validateAndSelect({ address: fallbackAddress, pincode });
+      setCheckingPlaceId(prediction.place_id);
+      try {
+        await validateAndSelect({ address: fallbackAddress, pincode });
+      } finally {
+        setCheckingPlaceId(null);
+      }
       return;
     }
 
@@ -231,7 +249,7 @@ const HeaderLocationModalInner = ({
             pincode = extractPincodeFromText(fallbackAddress);
           }
 
-          validateAndSelect({ address, pincode });
+          await validateAndSelect({ address, pincode });
         } finally {
           setCheckingPlaceId(null);
         }
@@ -427,24 +445,32 @@ const HeaderLocationModalInner = ({
                 <div className="saved-addresses-list">
                   {savedShippingAddresses.map((addr, idx) => {
                     const formatted = formatAddress(addr);
+                    const itemKey = addr?.uid || idx;
+                    const isCheckingSaved = checkingSavedKey === itemKey;
                     const label =
                       addr?.addressType ||
                       addr?.landmark ||
                       addr?.city ||
                       'Shipping Address';
-                    const handleSelectSaved = () => {
+                    const handleSelectSaved = async () => {
+                      if (checkingSavedKey || checkingPlaceId) return;
                       setNotServiceableMsg('');
                       setGpsError('');
-                      validateAndSelect({
-                        address: formatted,
-                        pincode:
-                          addr?.pincode || extractPincodeFromText(formatted),
-                      });
+                      setCheckingSavedKey(itemKey);
+                      try {
+                        await validateAndSelect({
+                          address: formatted,
+                          pincode:
+                            addr?.pincode || extractPincodeFromText(formatted),
+                        });
+                      } finally {
+                        setCheckingSavedKey(null);
+                      }
                     };
 
                     return (
                       <div
-                        key={addr?.uid || idx}
+                        key={itemKey}
                         className="saved-address-card"
                         role="button"
                         tabIndex={0}
@@ -457,7 +483,11 @@ const HeaderLocationModalInner = ({
                         }}
                       >
                         <span className="saved-address-card__icon">
-                          <RiMapPinLine />
+                          {isCheckingSaved ? (
+                            <RiLoader4Line className="spin-icon" />
+                          ) : (
+                            <RiMapPinLine />
+                          )}
                         </span>
                         <div className="saved-address-card__content">
                           <div className="saved-address-card__header">

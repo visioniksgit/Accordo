@@ -2355,49 +2355,49 @@
       width: 100%;
 
       &--success {
-        background-color: var(--product-card-instock-bg);
-        border-color: #ececec;
+        background-color: var(--green-bg-light);
+        border-color: var(--green);
 
         .delivery-checker-card__check-badge {
-          color: #234BF3;
+          color: var(--green);
         }
 
         .delivery-checker-card__meta-divider {
-          border-top-color: rgba(31, 166, 122, 0.6);
+          border-top-color: var(--green);
         }
 
         .delivery-checker-card__change-btn {
           height: clamp(38px, calc(38px + (44 - 38) * ((100vw - 320px) / (1920 - 320))), 44px);
-          background-color: var(--btn-add-cart-bg);
-          border-color: var(--btn-add-cart-bg);
+          background-color: var(--green);
+          border-color: var(--green);
 
           &:hover {
-            background-color: var(--btn-add-cart-bg-hover);
-            border-color: var(--btn-add-cart-bg-hover);
+            background-color: var(--green-dark);
+            border-color: var(--green-dark);
           }
         }
       }
 
       &--error {
-        background-color: var(--input-bg-invalid);
-        border-color: #ececec;
+        background-color: var(--red-bg-light);
+        border-color: var(--red);
 
         .delivery-checker-card__check-badge {
-          color: var(--input-text-invalid);
+          color: var(--red);
         }
 
         .delivery-checker-card__meta-divider {
-          border-top-color: var(--input-text-invalid);
+          border-top-color: var(--red);
         }
 
         .delivery-checker-card__change-btn {
           height: clamp(38px, calc(38px + (44 - 38) * ((100vw - 320px) / (1920 - 320))), 44px);
-          background-color: var(--input-text-invalid);
-          border-color: var(--input-text-invalid);
+          background-color: var(--red);
+          border-color: var(--red);
 
           &:hover {
-            background-color: #7b1a1a;
-            border-color: #7b1a1a;
+            background-color: var(--red-dark);
+            border-color: var(--red-dark);
           }
         }
       }
@@ -2631,7 +2631,7 @@
         }
 
         svg.success {
-          color: var(--234BF3);
+          color: var(--green) !important;
         }
       }
 

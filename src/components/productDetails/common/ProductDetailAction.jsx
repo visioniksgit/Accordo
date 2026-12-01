@@ -13,7 +13,7 @@ import ThemeOptionContext from '@/helper/themeOptionsContext';
 import { useRouter } from 'next/navigation';
 import ProductAdditionalInfoAccordion from '@/components/productDetails/common/ProductAdditionalInfoAccordion';
 import { setCheckoutRequest } from '@/api/checkout.api';
-import { checkDeliveryPincode } from '@/api/delivery.api';
+import { checkPincodeServiceability } from '@/api/delivery.api';
 import { notifyProductAvailability } from '@/api/orders.api';
 import { CUSTOMER_TYPES, getProductCustomerType } from '@/utils/cart/cartUtils';
 import { ToastNotification } from '@/utils/customFunctions/ToastNotification';
@@ -343,60 +343,31 @@ const ProductDetailAction = ({
 
   const handleCheckPincode = async (event) => {
     event.preventDefault();
-    return;
     const trimmed = (pincode || '').trim();
-    const selectedVariationForDelivery =
-      selectedVariation ?? product?.productVariants?.[0];
 
     if (!/^\d{6}$/.test(trimmed)) {
       setDeliveryError('Please enter a valid 6-digit pincode.');
       return;
     }
 
+    setDeliveryError('');
     setIsCheckingPincode(true);
 
     try {
-      const response = await checkDeliveryPincode({
-        pincode: trimmed,
-        selectedVariation: selectedVariationForDelivery,
-      });
+      const response = await checkPincodeServiceability(trimmed);
 
       if (response?.success && response?.serviceable) {
-        const deliveryEstimate = response?.expectedDeliveryDate;
-
-        if (!deliveryEstimate) {
-          applyPincodeError(trimmed, 'Sorry We Do Not Deliver Here');
-          return;
-        }
-
-        if (
-          typeof deliveryEstimate === 'string' &&
-          deliveryEstimate.toLowerCase().includes('days')
-        ) {
-          applyPincodeResult(trimmed, `Delivery in ${deliveryEstimate}`);
-          return;
-        }
-
-        const extraDeliveryDays = 4;
-        let baseDate = new Date(deliveryEstimate);
-
-        if (isNaN(baseDate.getTime())) {
-          baseDate = new Date();
-        }
-
-        baseDate.setDate(baseDate.getDate() + extraDeliveryDays);
-
-        const formattedDate = baseDate.toLocaleDateString('en-GB', {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long',
-        });
-
-        applyPincodeResult(trimmed, `Delivery By ${formattedDate}`);
+        applyPincodeResult(
+          response?.pincode || trimmed,
+          response?.message || 'Delivery is available in this area.'
+        );
         return;
       }
 
-      applyPincodeError(trimmed, 'Sorry We Do Not Deliver Here');
+      applyPincodeError(
+        trimmed,
+        response?.message || 'Sorry, we do not deliver to this area.'
+      );
     } catch (error) {
       setDeliveryStatus('idle');
       setDeliveryError(error?.message || 'Unable to check delivery right now.');

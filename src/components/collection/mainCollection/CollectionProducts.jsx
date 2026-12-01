@@ -1,7 +1,6 @@
 'use client';
 import { useMemo, useRef, useCallback, useEffect, memo } from 'react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import { useAos } from '@/utils/hooks/useAos';
 import { Col, Row } from 'reactstrap';
 import NoDataFound from '@/components/common/NoDataFound';
 import ProductBox1 from '@/components/common/productBox/productBox1/ProductBox1';
@@ -192,20 +191,12 @@ const CollectionProducts = ({ filter, grid }) => {
     return () => observer.disconnect();
   }, [handleIntersection]);
 
-  useEffect(() => {
-    AOS.init({
-      duration: 600,
-      easing: 'ease-out-cubic',
-      once: true,
-      offset: 40,
-    });
-  }, []);
-
-  useEffect(() => {
-    if (filteredAndSortedProducts.length > 0) {
-      AOS.refresh();
-    }
-  }, [filteredAndSortedProducts]);
+  useAos(null, {
+    duration: 600,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 40,
+  });
 
   // ── Render ──────────────────────────────────────────────────────────────
 

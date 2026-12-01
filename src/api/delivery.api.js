@@ -81,4 +81,36 @@ export const checkDeliveryPincode = async ({
       payload?.message ||
       'Delivery timeline is not available for this pincode right now.',
   };
-};        
+};
+
+export const checkPincodeServiceability = async (pincode) => {
+  const normalizedPincode = String(pincode || '').trim();
+  if (!normalizedPincode) {
+    throw new Error('Pincode is required');
+  }
+
+  const response = await fetch(`${SDL_BASE_URL}/check-serviceability`, {
+    method: 'POST',
+    cache: 'no-store',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ pincode: normalizedPincode }),
+  });
+
+  const payload = await parseResponse(
+    response,
+    'Unable to verify delivery serviceability right now.'
+  );
+
+  return {
+    success: Boolean(payload?.success),
+    serviceable: Boolean(payload?.serviceable),
+    pincode: String(payload?.pincode || normalizedPincode),
+    message:
+      payload?.message ||
+      (payload?.serviceable
+        ? 'Delivery is available in this area.'
+        : 'Sorry, we do not deliver to this area.'),
+  };
+};

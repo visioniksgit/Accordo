@@ -1,9 +1,8 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { Suspense, useEffect, useRef } from 'react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import { Suspense, useRef } from 'react';
+import { useAos } from '@/utils/hooks/useAos';
 import SkHealthConcern from '@/components/common/skeletonLoader/homeSkeleton/SkHealthConcern';
 import SkReviews from '@/components/common/skeletonLoader/homeSkeleton/SkReviews';
 import SkUGCContent from '@/components/common/skeletonLoader/homeSkeleton/SkUGCContent';
@@ -89,32 +88,12 @@ function BestSellerSkeleton({ count = 4 }) {
 export default function HomeClient({ sliderSettings }) {
   const sectionsRef = useRef(null);
 
-  useEffect(() => {
-    AOS.init({
-      duration: 700,
-      easing: 'ease-out-cubic',
-      once: true,
-      offset: 60,
-    });
-
-    const container = sectionsRef.current;
-    if (!container || typeof ResizeObserver === 'undefined') return undefined;
-
-    let rafId = null;
-    const observer = new ResizeObserver(() => {
-      if (rafId !== null) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        AOS.refresh();
-      });
-    });
-
-    observer.observe(container);
-
-    return () => {
-      observer.disconnect();
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
-  }, []);
+  useAos(sectionsRef, {
+    duration: 700,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 60,
+  });
 
   return (
     <>
