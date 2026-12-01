@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import 'aos/dist/aos.css';
+import './aos-safelist.css';
 
 /**
  * Reliable AOS (Animate On Scroll) observer for Next.js App Router.
