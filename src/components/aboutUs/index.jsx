@@ -1,4 +1,7 @@
 'use client';
+import { useEffect, useRef } from 'react';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import Breadcrumb from '../common/Breadcrumb';
 import WrapperComponent from '../common/WrapperComponent';
 import AboutUsImage from './AboutUsImage';
@@ -17,8 +20,37 @@ import CompanyDocuments from '@/app/(mainLayout)/company-documents/CompanyDocume
 
 
 const AboutUsContent = () => {
+  const sectionsRef = useRef(null);
+
+  useEffect(() => {
+    AOS.init({
+      duration: 700,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60,
+    });
+
+    const container = sectionsRef.current;
+    if (!container || typeof ResizeObserver === 'undefined') return undefined;
+
+    let rafId = null;
+    const observer = new ResizeObserver(() => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        AOS.refresh();
+      });
+    });
+
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
-    <>
+    <div ref={sectionsRef}>
       {/* <AboutHeroBanner /> */}
       {/* <AboutSection /> */}
 
@@ -36,12 +68,16 @@ const AboutUsContent = () => {
       {/* <ClientSection /> */}
       {/* <CreativeTeam /> */}
 
-      <CompanyDocuments />
-      <AboutDirectors />
+      <div data-aos="fade-up">
+        <AboutDirectors />
+      </div>
+      <div data-aos="fade-up">
+        <CompanyDocuments />
+      </div>
 
       {/* <ReviewSection />
       <OurBlog /> */}
-    </>
+    </div>
   );
 };
 

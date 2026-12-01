@@ -1,5 +1,7 @@
 'use client';
 import { useMemo, useRef, useCallback, useEffect, memo } from 'react';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import { Col, Row } from 'reactstrap';
 import NoDataFound from '@/components/common/NoDataFound';
 import ProductBox1 from '@/components/common/productBox/productBox1/ProductBox1';
@@ -19,8 +21,16 @@ const parsePriceValue = (value) => {
 
 // Memoized product card — prevents re-rendering previously loaded cards
 // when a new page is appended, eliminating flicker on scroll.
-const ProductCard = memo(({ product }) => (
-  <Col xxl={4} lg={4} md={6} xs={6} className="collection-product-col">
+const ProductCard = memo(({ product, index }) => (
+  <Col
+    xxl={4}
+    lg={4}
+    md={6}
+    xs={6}
+    className="collection-product-col"
+    data-aos="fade-up"
+    data-aos-delay={(index % 3) * 100}
+  >
     <ProductBox1
       imgUrl={product?.product_thumbnail}
       productDetail={{ ...product }}
@@ -182,6 +192,21 @@ const CollectionProducts = ({ filter, grid }) => {
     return () => observer.disconnect();
   }, [handleIntersection]);
 
+  useEffect(() => {
+    AOS.init({
+      duration: 600,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 40,
+    });
+  }, []);
+
+  useEffect(() => {
+    if (filteredAndSortedProducts.length > 0) {
+      AOS.refresh();
+    }
+  }, [filteredAndSortedProducts]);
+
   // ── Render ──────────────────────────────────────────────────────────────
 
   // Full-page skeleton on initial load only.
@@ -232,7 +257,7 @@ const CollectionProducts = ({ filter, grid }) => {
     <>
       <Row className={`g-sm-4 g-3 product-list-section ${grid === 'list' ? 'list-style' : ''}`}>
         {filteredAndSortedProducts.map((product, i) => (
-          <ProductCard key={product.id || product.uid || i} product={product} />
+          <ProductCard key={product.id || product.uid || i} product={product} index={i} />
         ))}
 
         {isFetchingNextPage && <ProductSkeletonComponent item={4} />}

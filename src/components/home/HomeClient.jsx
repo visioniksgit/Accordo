@@ -1,7 +1,9 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { Suspense } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import SkHealthConcern from '@/components/common/skeletonLoader/homeSkeleton/SkHealthConcern';
 import SkReviews from '@/components/common/skeletonLoader/homeSkeleton/SkReviews';
 import SkUGCContent from '@/components/common/skeletonLoader/homeSkeleton/SkUGCContent';
@@ -85,6 +87,35 @@ function BestSellerSkeleton({ count = 4 }) {
 }
 
 export default function HomeClient({ sliderSettings }) {
+  const sectionsRef = useRef(null);
+
+  useEffect(() => {
+    AOS.init({
+      duration: 700,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60,
+    });
+
+    const container = sectionsRef.current;
+    if (!container || typeof ResizeObserver === 'undefined') return undefined;
+
+    let rafId = null;
+    const observer = new ResizeObserver(() => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        AOS.refresh();
+      });
+    });
+
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <>
       <h1 className='sr-only'>
@@ -95,29 +126,36 @@ export default function HomeClient({ sliderSettings }) {
         <HeroCarousel />
       </Suspense>
 
-      {/* ── Shop by Category — directly below hero ── */}
-      <Suspense fallback={null}>
-        <ShopByCategory />
-      </Suspense>
+      <div ref={sectionsRef}>
+        {/* ── Shop by Category — directly below hero ── */}
+        <div data-aos="fade-up">
+        <Suspense fallback={null}>
+          <ShopByCategory />
+        </Suspense>
+      </div>
 
       {/* ── More Ways to Save & Shop ── */}
-      <Suspense fallback={null}>
-        <SaveAndShop />
-      </Suspense>
+      <div data-aos="fade-up">
+        <Suspense fallback={null}>
+          <SaveAndShop />
+        </Suspense>
+      </div>
 
-
-
-      <Suspense fallback={<SkBestSeller count={4} />}>
-        <BestSellerProducts />
-      </Suspense>
+      <div data-aos="fade-up">
+        <Suspense fallback={<SkBestSeller count={4} />}>
+          <BestSellerProducts />
+        </Suspense>
+      </div>
 
       {/* <Suspense fallback={null}>
         <CTABanner />
       </Suspense> */}
 
-      <Suspense fallback={<HeroSkeleton />}>
-        <StaticBannerCarousel />
-      </Suspense>
+      <div data-aos="fade-up">
+        <Suspense fallback={<HeroSkeleton />}>
+          <StaticBannerCarousel />
+        </Suspense>
+      </div>
 
       {/* <Suspense fallback={null}>
         <CTABanner2 />
@@ -131,24 +169,33 @@ export default function HomeClient({ sliderSettings }) {
         <ShopByIngredients />
       </Suspense> */}
 
-      <Suspense fallback={<SkHealthConcern count={10} sliderSettings={sliderSettings} />}>
-        <ShopByHealthConcerns />
-      </Suspense>
+      <div data-aos="fade-up">
+        <Suspense fallback={<SkHealthConcern count={10} sliderSettings={sliderSettings} />}>
+          <ShopByHealthConcerns />
+        </Suspense>
+      </div>
 
       {/* ── Static Banner Section (below Deals by Category) ── */}
-      <Suspense fallback={<HeroSkeleton />}>
-        <StaticBannerSection />
-      </Suspense>
+      <div data-aos="fade-up">
+        <Suspense fallback={<HeroSkeleton />}>
+          <StaticBannerSection />
+        </Suspense>
+      </div>
 
       {/* ── Why Choose Accordo.ai ── */}
-      <Suspense fallback={null}>
-        <WhyChooseAccordo />
-      </Suspense>
+      <div data-aos="fade-up">
+        <Suspense fallback={null}>
+          <WhyChooseAccordo />
+        </Suspense>
+      </div>
 
       {/* ── Top Brands We Work With (Infinite Marquee) ── */}
-      <Suspense fallback={null}>
-        <TopBrandsMarquee />
-      </Suspense>
+      <div data-aos="fade-up">
+        <Suspense fallback={null}>
+          <TopBrandsMarquee />
+        </Suspense>
+      </div>
+      </div>
 
       {/* <Suspense fallback={<SkReviews />}>
         <Reviews />

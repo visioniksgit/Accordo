@@ -20,7 +20,7 @@ const directors = [
         ea commodo consequat.
       </p>
     ),
-    image: '/assets/images/accordo-test-image/wire.png',
+    image: '/assets/images/accordo-test-image/wire1.png',
   },
   {
     id: 2,
@@ -33,7 +33,7 @@ const directors = [
         nulla pariatur. Excepteur sint occaecat cupidatat non proident.
       </p>
     ),
-    image: '/assets/images/accordo-test-image/wire.png',
+    image: '/assets/images/accordo-test-image/wire1.png',
   },
   {
     id: 3,
@@ -46,7 +46,7 @@ const directors = [
         sapien magna at erat. Vestibulum ante ipsum primis in faucibus orci.
       </p>
     ),
-    image: '/assets/images/accordo-test-image/wire.png',
+    image: '/assets/images/accordo-test-image/wire1.png',
   },
   {
     id: 4,
@@ -59,7 +59,7 @@ const directors = [
         in reprehenderit in voluptate velit esse cillum dolore.
       </p>
     ),
-    image: '/assets/images/accordo-test-image/wire.png',
+    image: '/assets/images/accordo-test-image/wire1.png',
   },
 ];
 
@@ -90,7 +90,7 @@ const AboutDirectors = () => {
           <CustomHeading
             customClass="mb-0"
             title="The People Behind Accordo"
-            subTitle="Meet the passionate minds driving smarter procurement, better connections, and seamless business experiences."
+            subTitle="Meet the minds making business smarter, simpler, and seamless."
             svgUrl={<LeafSVG className="icon-width" />}
           />
 
