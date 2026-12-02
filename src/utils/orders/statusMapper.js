@@ -365,8 +365,11 @@ const STATUS_COLORS = {
   packed: '#234BF3',
   shipping: '#234BF3',
   success: '#234BF3',
+  // success: 'var(--green)',
   warning: '#d97706',
+  // warning: 'var(--orange)',
   danger: '#dc3545',
+  // danger: 'var(--red)',
   refunded: '#234BF3',
   default: 'var(--theme-color)',
 };
@@ -379,8 +382,11 @@ const STATUS_BG_COLORS = {
   packed: '#c8ffedff',
   shipping: '#c8ffedff',
   success: '#c8ffedff',
+  // success: 'var(--green-bg-light)',
   warning: '#fef3c7',
+  // warning: 'var(--orange-bg-light, #fef3c7)',
   danger: '#fee2e2',
+  // danger: 'var(--red-bg-light)',
   refunded: '#d1fae5',
   default: 'rgba(13, 164, 135, 0.12)',
 };

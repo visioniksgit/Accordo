@@ -608,28 +608,29 @@ const HeaderCartData = ({ cartStyle, onNegotiateWithAi }) => {
                   </>
                 ) : (
                   <div className="cart-footer-actions">
-                    <button
-                      type="button"
-                      className={`btn-negotiate-ai ${isNegotiating ? 'is-negotiating' : ''}`}
-                      onClick={handleNegotiateWithAi}
-                      disabled={isNegotiating}
-                      title={isNegotiating ? 'Negotiating with AI...' : 'Negotiate with AI'}
-                    >
-                      <span className="btn-negotiate-ai-inner">
-                        {isNegotiating ? (
-                          <>
-                            <span className="ai-btn-spinner" />
-                            <span>Loading...</span>
-                          </>
-                        ) : (
-                          <>
-                            <RiSparklingLine className="ai-sparkle-icon" />
-                            <span>Negotiate with AI</span>
-                          </>
-                        )}
-                      </span>
-                    </button>
-
+                    {isAuthenticated && (
+                      <button
+                        type="button"
+                        className={`btn-negotiate-ai ${isNegotiating ? 'is-negotiating' : ''}`}
+                        onClick={handleNegotiateWithAi}
+                        disabled={isNegotiating}
+                        title={isNegotiating ? 'Negotiating with AI...' : 'Negotiate with AI'}
+                      >
+                        <span className="btn-negotiate-ai-inner">
+                          {isNegotiating ? (
+                            <>
+                              <span className="ai-btn-spinner" />
+                              <span>Loading...</span>
+                            </>
+                          ) : (
+                            <>
+                              <RiSparklingLine className="ai-sparkle-icon" />
+                              <span>Negotiate with AI</span>
+                            </>
+                          )}
+                        </span>
+                      </button>
+                    )}
 
                     <button
                       className="btn-primary btn-payment shimmer"
