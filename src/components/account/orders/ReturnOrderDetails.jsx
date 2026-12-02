@@ -701,7 +701,7 @@ const ReturnOrderDetails = ({ isOpen, returnUid, onClose }) => {
                     <span className={styles.refundGridValue}>
                       {details.refundSummary?.refundMethod ||
                         details.refundMethod ||
-                        'SDLINDIA Cash'}
+                        'Accordo Cash'}
                     </span>
                   </div>
                   <div className={styles.refundGridItem}>

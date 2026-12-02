@@ -12,14 +12,17 @@ const SubLayout = ({ children }) => {
     pathname?.includes('/shop') ||
     pathname?.includes('/product');
   const isOrderSuccessPage = pathname?.includes('/order-success');
+  const isNegotiatePage = pathname?.includes('/negotiate-with-ai');
 
   return (
     <>
       {!isOrderSuccessPage && <MainHeader />}
-      {!isOrderSuccessPage && !isCollectionPage && <MobileMenu />}
-      <main style={{ minHeight: "100vh" }}>{children}</main>
-      <TapTop />
-      {!isOrderSuccessPage && <MainFooter />}
+      {!isOrderSuccessPage && !isCollectionPage && !isNegotiatePage && <MobileMenu />}
+      <main style={isNegotiatePage ? { minHeight: 0 } : { minHeight: '100vh' }}>
+        {children}
+      </main>
+      {!isNegotiatePage && <TapTop />}
+      {!isOrderSuccessPage && !isNegotiatePage && <MainFooter />}
     </>
   );
 };

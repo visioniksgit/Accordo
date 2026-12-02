@@ -123,8 +123,8 @@
   text-transform: uppercase;
 
   &.refunded {
-    background: #d1fae5;
-    color: #059669;
+    background: var(--green-bg-light);
+    color: var(--green);
   }
 
   &.processing {
@@ -133,13 +133,13 @@
   }
 
   &.warning {
-    background: #fef3c7;
-    color: #d97706;
+    background: var(--orange-bg-light);
+    color: var(--orange);
   }
 
   &.danger {
-    background: #fee2e2;
-    color: #dc2626;
+    background: var(--red-bg-light);
+    color: var(--red);
   }
 }
 

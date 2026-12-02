@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import { RiAddLine, RiSubtractLine, RiSparklingLine } from 'react-icons/ri';
 import Btn from '@/elements/buttons/Btn';
 import CartContext from '@/helper/cartContext';
@@ -31,32 +31,13 @@ const PdpCartActions = ({ productState, setProductState, onNegotiateWithAi }) =>
   const [productQty, setProductQty] = useState(productState?.productQty || 1);
   const [isOpen, setIsOpen] = useState(false);
   const [isBuyingNow, setIsBuyingNow] = useState(false);
-  const [isNegotiating, setIsNegotiating] = useState(false);
-  const negotiateTimerRef = useRef(null);
-
-  useEffect(() => {
-    return () => {
-      if (negotiateTimerRef.current) {
-        clearTimeout(negotiateTimerRef.current);
-      }
-    };
-  }, []);
 
   const handleNegotiateWithAi = () => {
-    if (isNegotiating) return;
-    setIsNegotiating(true);
-
     if (typeof onNegotiateWithAi === 'function') {
       onNegotiateWithAi();
     }
 
-    if (negotiateTimerRef.current) {
-      clearTimeout(negotiateTimerRef.current);
-    }
-
-    negotiateTimerRef.current = setTimeout(() => {
-      setIsNegotiating(false);
-    }, 5000);
+    window.open('/negotiate-with-ai', '_blank', 'noopener,noreferrer');
   };
 
   const product = productState?.product || {};
@@ -308,23 +289,14 @@ const PdpCartActions = ({ productState, setProductState, onNegotiateWithAi }) =>
             {!isBook && (
               <button
                 type="button"
-                className={`btn-negotiate-ai scroll-button ${isNegotiating ? 'is-negotiating' : ''}`}
+                className="btn-negotiate-ai scroll-button"
                 onClick={handleNegotiateWithAi}
-                disabled={isNegotiating || isCartUpdating || isBuyingNow}
-                title={isNegotiating ? 'Negotiating with AI...' : 'Negotiate with AI'}
+                disabled={isCartUpdating || isBuyingNow}
+                title="Negotiate with AI"
               >
                 <span className="btn-negotiate-ai-inner">
-                  {isNegotiating ? (
-                    <>
-                      <span className="ai-btn-spinner" />
-                      <span>Loading...</span>
-                    </>
-                  ) : (
-                    <>
-                      <RiSparklingLine className="ai-sparkle-icon" />
-                      <span>Negotiate with AI</span>
-                    </>
-                  )}
+                  <RiSparklingLine className="ai-sparkle-icon" />
+                  <span>Negotiate with AI</span>
                 </span>
               </button>
             )}

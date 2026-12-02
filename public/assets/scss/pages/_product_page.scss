@@ -4167,19 +4167,19 @@
 
       &.danger-progress {
         .progress-bar {
-          background-color: #ff7272;
+          background-color: var(--red);
         }
       }
 
       &.warning-progress {
         .progress-bar {
-          background-color: #ffa53b;
+          background-color: var(--orange);
         }
       }
 
       &.success-progress {
         .progress-bar {
-          background-color: var(--theme-color);
+          background-color: var(--green);
         }
       }
     }

@@ -44,7 +44,7 @@ const MAX_VIDEO_SIZE = 20 * 1024 * 1024;
 const allowedImageTypes = ['image/jpeg', 'image/png', 'image/webp'];
 const allowedVideoTypes = ['video/mp4', 'video/webm'];
 const RETURN_POLICY_PDF_URL = '/assets/uploads/accordo_return_policy.pdf';
-const RETURN_PROOF_UPLOAD_FOLDER = 'SDL/return-requests';
+const RETURN_PROOF_UPLOAD_FOLDER = 'Unity/return-requests';
 
 const VIEW = { CREATE: 'CREATE', OVERVIEW: 'OVERVIEW' };
 const THEME_STATUS_ICON_STYLE = { color: 'var(--theme-color)' };
