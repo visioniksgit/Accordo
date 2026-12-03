@@ -24,20 +24,39 @@
   position: absolute;
   top: 8px;
   right: 8px;
-  background: #fff;
-  border: none;
-  padding: 4px;
+  width: 28px;
+  height: 28px;
+  background-color: var(--light-btn);
+  border: 1px solid var(--theme-color);
+  padding: 0;
+  font-size: 17px;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: var(--title-color);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  color: var(--theme-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: var(--theme-color);
+    color: #ffffff;
+  }
+
+  &:focus {
+    outline: none;
+  }
 
   html.dark & {
-    background: #2a2d2d;
-    color: #fff;
+    background-color: #2a2d2d;
+    color: var(--theme-color);
+    border-color: var(--theme-color);
+
+    &:hover {
+      background-color: var(--theme-color);
+      color: #ffffff;
+    }
   }
 }
 
@@ -85,19 +104,34 @@
         top: 0.5rem;
         right: 0.5rem;
         z-index: 9;
-        background-color: var(--hover-bg);
+        box-sizing: border-box;
+        background-color: var(--light-btn);
         opacity: 1;
         background-image: none;
+        border: 1px solid var(--theme-color);
         border-radius: 50%;
-        font-size: 20px;
-        width: 20px;
-        height: 20px;
-        color: var(--black);
+        font-size: 17px;
+        width: 28px;
+        height: 28px;
+        color: var(--theme-color);
         margin: 0;
-        padding: 5px;
+        padding: 4px;
         line-height: 1;
         cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
         @include common.flex_common;
+
+        &:hover {
+          background-color: var(--theme-color);
+          color: #ffffff;
+          opacity: 1;
+        }
+
+        &:focus {
+          outline: none;
+          box-shadow: none;
+          opacity: 1;
+        }
 
         body[dir='rtl'] & {
           right: unset;
@@ -105,12 +139,28 @@
         }
 
         html.dark & {
-          color: #fff;
+          color: var(--theme-color);
+          border-color: var(--theme-color);
+
+          &:hover {
+            background-color: var(--theme-color);
+            color: #ffffff;
+          }
         }
 
         &::before {
           content: '\eb99';
           @include common.remixicon;
+        }
+
+        &:has(svg)::before {
+          content: none;
+        }
+
+        svg {
+          width: 17px;
+          height: 17px;
+          flex-shrink: 0;
         }
       }
     }
@@ -4033,25 +4083,53 @@
     }
 
     .btn-close {
-      background-color: var(--hover-bg);
+      box-sizing: border-box;
+      background-color: var(--light-btn);
       opacity: 1;
       background-image: none;
+      border: 1px solid var(--theme-color);
       border-radius: 50%;
-      font-size: 20px;
-      width: 20px;
-      height: 20px;
-      color: var(--black);
+      font-size: 17px;
+      width: 28px;
+      height: 28px;
+      color: var(--theme-color);
       margin: 0;
-      padding: 5px;
+      padding: 4px;
       line-height: 1;
       position: absolute;
       top: 0.5rem;
       right: 0.5rem;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+
+      &:hover {
+        background-color: var(--theme-color);
+        color: #ffffff;
+        opacity: 1;
+      }
+
+      &:focus {
+        outline: none;
+        box-shadow: none;
+        opacity: 1;
+      }
 
       &::before {
         content: '\eb99';
         @include common.remixicon;
+      }
+
+      &:has(svg)::before {
+        content: none;
+      }
+
+      svg {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
       }
     }
   }
