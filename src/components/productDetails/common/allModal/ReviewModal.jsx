@@ -435,7 +435,7 @@ const ReviewModal = ({ modal, setModal, productState, refetch }) => {
       if (reviewImages.length > 0) {
         const uploadedMedias = await Promise.all(
           reviewImages.map(async (img) => {
-            const s3Key = await uploadFileToS3(img.file, 'reviews');
+            const s3Key = await uploadFileToS3(img.file, 'Unity/reviews');
             return {
               type: img.type,
               key: s3Key,
@@ -535,11 +535,12 @@ const ReviewModal = ({ modal, setModal, productState, refetch }) => {
         modal={showSuccessModal}
         setModal={setShowSuccessModal}
         title="Thank You!"
-        message={
-          bonusCoins > 0
-            ? `We appreciate your feedback—it helps us improve. You have earned ${bonusCoins} bonus coins!`
-            : 'We appreciate your feedback—it helps us improve.'
-        }
+        message="Thank you for sharing your feedback! Your valuable thoughts help us serve you better every day."
+      // message={
+      //   bonusCoins > 0
+      //     ? `We appreciate your feedback—it helps us improve. You have earned ${bonusCoins} bonus coins!`
+      //     : 'We appreciate your feedback—it helps us improve.'
+      // }
       />
 
       <ResponsiveModal

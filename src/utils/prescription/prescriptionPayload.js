@@ -4,7 +4,7 @@ import {
   isPdfPrescriptionFile,
 } from '@/utils/prescription/prescriptionValidation';
 
-const PRESCRIPTION_UPLOAD_FOLDER = 'SDL/orders/prescriptions';
+const PRESCRIPTION_UPLOAD_FOLDER = 'Unity/orders/prescriptions';
 
 const resolvePrescriptionFileType = (file) => {
   if (isImagePrescriptionFile(file)) {

@@ -25,7 +25,7 @@ const FooterQuickPage = ({ footerMenu, setFooterMenu }) => {
             </a>
           </li>
           <li style={{ marginBottom: '10px' }}>
-            <a href={`/`} className="text-content-color">
+            <a href={`/negotiate-with-ai`} className="text-content-color">
               AI Negotiations
             </a>
           </li>

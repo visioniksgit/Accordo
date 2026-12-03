@@ -1,7 +1,7 @@
 'use client';
 
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { RiArrowDownSLine, RiMapPin2Line } from 'react-icons/ri';
+import { RiArrowDownSLine } from 'react-icons/ri';
 import HeaderLocationModal from './HeaderLocationModal';
 import UserContext from '@/helper/userContext';
 import { useCustomerAddresses } from '@/utils/hooks/useCustomerAddress';
@@ -108,7 +108,21 @@ const HeaderLocation = () => {
         }}
       >
         <span className="header-location-pin-icon">
-          <RiMapPin2Line />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
+            <circle cx="12" cy="10" r="2.3" />
+          </svg>
         </span>
         <span className="header-location-text">
           <span className="header-location-label">Deliver To</span>

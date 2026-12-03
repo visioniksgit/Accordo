@@ -833,7 +833,7 @@ const RateOrderModal = ({ isOpen, onClose, order, onSubmit }) => {
         if (review.files && review.files.length > 0) {
           const uploadedMedias = await Promise.all(
             review.files.map(async (fileData) => {
-              const s3Key = await uploadFileToS3(fileData.file, 'reviews');
+              const s3Key = await uploadFileToS3(fileData.file, 'Unity/reviews');
               return {
                 type: fileData.type,
                 key: s3Key,
@@ -966,11 +966,12 @@ const RateOrderModal = ({ isOpen, onClose, order, onSubmit }) => {
         modal={showSuccessModal}
         setModal={setShowSuccessModal}
         title="Thank You!"
-        message={
-          coinsAwarded > 0
-            ? `We appreciate your feedback! You have successfully earned ${coinsAwarded} coins.`
-            : 'We appreciate your feedback—it helps us improve.'
-        }
+        message="Thank you for sharing your feedback! Your valuable thoughts help us serve you better every day."
+      // message={
+      //   coinsAwarded > 0
+      //     ? `We appreciate your feedback! You have successfully earned ${coinsAwarded} coins.`
+      //     : 'We appreciate your feedback—it helps us improve.'
+      // }
       />
 
       <ResponsiveModal

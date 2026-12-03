@@ -3,7 +3,6 @@ import { useTranslation } from '@/utils/translations';
 import {
   RiBuildingLine,
   RiMailLine,
-  RiMapPin2Line,
   RiPhoneLine,
   RiSmartphoneLine,
 } from 'react-icons/ri';
@@ -55,7 +54,21 @@ const ContactLeftSideBox = () => {
                 <Col xxl={4} lg={4} sm={6}>
                   <div className="contact-detail-box h-100">
                     <div className="contact-icon">
-                      <RiMapPin2Line />
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
+                        <circle cx="12" cy="10" r="2.3" />
+                      </svg>
                     </div>
                     <div className="contact-detail-title">
                       <h4>Address</h4>
@@ -120,7 +133,21 @@ const ContactLeftSideBox = () => {
                 <Col xxl={4} lg={4} sm={6}>
                   <div className="contact-detail-box h-100">
                     <div className="contact-icon">
-                      <RiMapPin2Line />
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
+                        <circle cx="12" cy="10" r="2.3" />
+                      </svg>
                     </div>
                     <div className="contact-detail-title">
                       <h4>Address</h4>
