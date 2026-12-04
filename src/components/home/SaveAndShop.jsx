@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import WrapperComponent from '@/components/common/WrapperComponent';
 import CustomHeading from '@/components/common/CustomHeading';
@@ -12,22 +11,19 @@ const DEFAULT_BANNERS = [
     id: 'deals',
     title: 'Great Deals On Top Brands - 40% OFF',
     image: '/assets/images/save-shop/shop-banner1.png',
-    link: '/collections',
-    alt: 'Great Deals On Top Brands - Up to 40% OFF with Trusted Brands, Fast Delivery and Great Savings',
+    alt: 'Great deals on top brands with up to 40% off',
   },
   {
     id: 'bulk',
     title: 'Bulk Orders With Better Pricing',
     image: '/assets/images/save-shop/shop-banner2.png',
-    link: '/contact-us',
-    alt: 'Bulk Orders With Better Pricing for Businesses - Request a Quote with Competitive Bulk Pricing, GST Invoicing and Dedicated Support',
+    alt: 'Bulk orders with competitive pricing for businesses',
   },
   {
     id: 'ai-negotiation',
     title: 'Negotiate With AI',
     image: '/assets/images/save-shop/shop-banner3.png',
-    link: '/collections',
-    alt: 'Negotiate With AI - Get the best price with the help of Accordo AI negotiations',
+    alt: 'Negotiate better prices with Accordo AI',
   },
 ];
 
@@ -54,11 +50,7 @@ const SaveAndShop = ({
       <div className={styles['banners-grid']}>
         {banners.map((banner) => (
           <div key={banner.id} className={styles['banner-card-wrapper']}>
-            <Link
-              href={banner.link}
-              className={styles['banner-card']}
-              aria-label={banner.title}
-            >
+            <div className={styles['banner-card']}>
               <div className={styles['image-container']}>
                 <Image
                   src={banner.image}
@@ -71,7 +63,7 @@ const SaveAndShop = ({
                   quality={85}
                 />
               </div>
-            </Link>
+            </div>
           </div>
         ))}
       </div>

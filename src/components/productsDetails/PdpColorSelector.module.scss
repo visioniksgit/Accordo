@@ -73,6 +73,7 @@
 .colorCircle {
   width: 22px;
   height: 22px;
+  border: 1px solid var(--border-color);
   border-radius: 50%;
   position: relative;
   display: flex;

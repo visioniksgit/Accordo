@@ -43,13 +43,14 @@ function createCollectionPageSchema(products = []) {
       };
     });
 
-  // Collections node
+  // CollectionPage node
   const collectionsNode = {
-    '@type': 'Collections',
+    '@type': 'CollectionPage',
     '@id': collectionsId,
     url: collectionsUrl,
-    name: 'Wide Product Range | Shree Dhootapapeshwar Limited',
-    description: 'Explore Ayurvedic products from Shree Dhootapapeshwar Limited.',
+    name: 'All Products & Collections | Accordo',
+    description:
+      'Explore industrial supplies, electrical products, and business essentials with AI-powered price negotiation on Accordo.',
     isPartOf: {
       '@id': websiteId,
     },
@@ -66,7 +67,7 @@ function createCollectionPageSchema(products = []) {
   const itemListNode = {
     '@type': 'ItemList',
     '@id': itemListId,
-    name: 'Wide Product Range',
+    name: 'Accordo Product Collections',
     itemListElement: listItems,
   };
 
@@ -119,7 +120,7 @@ const Collection = async () => {
       <h1
         className="visually-hidden"
       >
-        Ayurvedic Products Collection - Shree Dhootapapeshwar Limited
+        Products Collection - Accordo
       </h1>
       <h2 className="sr-only">This is a collections page.</h2>
       <SeoJsonLd schemas={[collectionSchema]} />

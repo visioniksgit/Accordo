@@ -408,7 +408,8 @@ const ProductBox1 = ({
                           height: '18px',
                           borderRadius: '50%',
                           backgroundColor: hex,
-                          border: hex,
+                          // border: hex,
+                          border: '1px solid var(--border-color)',
                           boxShadow: isSelected
                             ? '0 0 0 1px #fff, 0 0 0 3px var(--theme-color, #0da487)'
                             : 'none',

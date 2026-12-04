@@ -222,35 +222,35 @@ const ProductDetailsContent = ({
         <div className={styles['trust-badge-item']}>
           <img
             src={'/assets/images/category/img1.png'}
-            alt="ISO Certified"
+            alt="Quick & Easy"
             className={styles['trust-badge-icon']}
           />
         </div>
         <div className={styles['trust-badge-item']}>
           <img
             src={'/assets/images/category/img2.png'}
-            alt="Free Delivery"
+            alt="Flexible Payment"
             className={styles['trust-badge-icon']}
           />
         </div>
         <div className={styles['trust-badge-item']}>
           <img
             src={'/assets/images/category/img3.png'}
-            alt="ISO Certified"
+            alt="AI Powered"
             className={styles['trust-badge-icon']}
           />
         </div>
         <div className={styles['trust-badge-item']}>
           <img
             src={'/assets/images/category/img4.png'}
-            alt="Cash on Delivery"
+            alt="Verified Quality"
             className={styles['trust-badge-icon']}
           />
         </div>
         <div className={styles['trust-badge-item']}>
           <img
             src={'/assets/images/category/img5.png'}
-            alt="100% Ayurvedic"
+            alt="Fast & Reliable"
             className={styles['trust-badge-icon']}
           />
         </div>

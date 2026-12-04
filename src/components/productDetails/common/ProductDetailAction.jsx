@@ -7,6 +7,7 @@ import {
   RiMapPinLine,
   RiCloseLine,
   RiSearchLine,
+  RiSparklingLine,
 } from 'react-icons/ri';
 import CartContext from '@/helper/cartContext';
 import ThemeOptionContext from '@/helper/themeOptionsContext';
@@ -24,6 +25,7 @@ const ProductDetailAction = ({
   productState,
   setProductState,
   extraOption,
+  onNegotiateWithAi,
 }) => {
   const router = useRouter();
   const {
@@ -59,6 +61,14 @@ const ProductDetailAction = ({
   const isRetailerProduct = customerType === CUSTOMER_TYPES.RETAILER;
   const departmentName = productState?.product?.department?.name;
   const isBook = departmentName === 'Books';
+
+  const handleNegotiateWithAi = () => {
+    if (typeof onNegotiateWithAi === 'function') {
+      onNegotiateWithAi();
+    }
+
+    window.open('/negotiate-with-ai', '_blank', 'noopener,noreferrer');
+  };
 
   const cartCount = Math.max(0, Number(cartValue || 0));
 
@@ -574,6 +584,20 @@ const ProductDetailAction = ({
           <div className="mobile-product-action-buttons dynamic-checkout d-lg-none">
             <div className="add-to-cart-box">
               <div className="dual-cart-buttons">
+                {!isBook && (
+                  <button
+                    type="button"
+                    className="btn-negotiate-ai scroll-button"
+                    onClick={handleNegotiateWithAi}
+                    disabled={isCartUpdating || isBuyingNow}
+                    title="Negotiate with AI"
+                  >
+                    <span className="btn-negotiate-ai-inner">
+                      <RiSparklingLine className="ai-sparkle-icon" />
+                      <span>Negotiate with AI</span>
+                    </span>
+                  </button>
+                )}
                 {/* <button
                   type="button"
                   className="btn-buy-now"
