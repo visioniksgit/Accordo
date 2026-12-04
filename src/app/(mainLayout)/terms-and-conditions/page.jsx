@@ -33,7 +33,7 @@ export default function TermsAndConditionsPage() {
         classes={{ sectionClass: styles.contentSection }}
         noRowCol
       >
-        <Row className="justify-content-center">
+        {/* <Row className="justify-content-center">
           <Col xs="12">
             <article className={styles.legalCard}>
               <h2 className={styles.sectionTitle}>Terms & Conditions:</h2>
@@ -225,7 +225,7 @@ export default function TermsAndConditionsPage() {
               </p>
             </article>
           </Col>
-        </Row>
+        </Row> */}
       </WrapperComponent>
     </main>
   );

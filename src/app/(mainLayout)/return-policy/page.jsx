@@ -33,7 +33,7 @@ export default function RefundPolicyPage() {
         classes={{ sectionClass: styles.contentSection }}
         noRowCol
       >
-        <Row className="justify-content-center">
+        {/* <Row className="justify-content-center">
           <Col xs="12">
             <article className={styles.legalCard}>
               <h2 className={styles.sectionTitle}>Cancellation:</h2>
@@ -115,7 +115,7 @@ export default function RefundPolicyPage() {
               </p>
             </article>
           </Col>
-        </Row>
+        </Row> */}
       </WrapperComponent>
     </main>
   );

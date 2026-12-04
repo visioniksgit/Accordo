@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
         classes={{ sectionClass: styles.contentSection }}
         noRowCol
       >
-        <Row className="justify-content-center">
+        {/* <Row className="justify-content-center">
           <Col xs="12">
             <article className={styles.legalCard}>
               <h2 className={styles.sectionTitle}>Privacy Policy:</h2>
@@ -181,7 +181,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </article>
           </Col>
-        </Row>
+        </Row> */}
       </WrapperComponent>
     </main>
   );
