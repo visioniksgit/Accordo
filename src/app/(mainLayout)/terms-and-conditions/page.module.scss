@@ -1,7 +1,9 @@
 .banner {
   /* Optional for future updates: set --terms-banner-image to a url(...) value */
   background-image: var(--terms-banner-image, none),
-    linear-gradient(135deg, rgba(13, 164, 135, 0.08), rgba(13, 164, 135, 0.18));
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--theme-color) 8%, transparent),
+      color-mix(in srgb, var(--theme-color) 18%, transparent));
   background-size: cover;
   background-position: center;
   padding: 52px 0 34px;
