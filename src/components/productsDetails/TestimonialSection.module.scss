@@ -175,6 +175,13 @@
   }
 }
 
+.testimonial-section__slider-shell--static {
+  :global(.slick-track) {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
 .testimonial-section__slide {
   height: 100%;
   padding: 4px 10px;

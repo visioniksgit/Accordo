@@ -19,12 +19,14 @@ const TestimonialSection = ({ testimonials = [] }) => {
     return testimonials;
   }, [testimonials]);
 
+  const hasMoreThanFour = sliderTestimonials.length > 4;
+
   const sliderSettings = useMemo(
     () => ({
-      dots: true,
-      arrows: true,
-      infinite: sliderTestimonials.length > 1,
-      autoplay: sliderTestimonials.length > 1,
+      dots: hasMoreThanFour,
+      arrows: hasMoreThanFour,
+      infinite: hasMoreThanFour,
+      autoplay: hasMoreThanFour,
       autoplaySpeed: 2500,
       speed: 650,
       slidesToShow: 4,
@@ -51,7 +53,7 @@ const TestimonialSection = ({ testimonials = [] }) => {
         },
       ],
     }),
-    [sliderTestimonials.length]
+    [hasMoreThanFour]
   );
 
   return (
@@ -73,8 +75,17 @@ const TestimonialSection = ({ testimonials = [] }) => {
 
       <Row>
         <Col xs={12} className={styles['testimonial-section__slider-col']}>
-          <div className={styles['testimonial-section__slider-shell']}>
-            <Slider {...sliderSettings}>
+          <div
+            className={`${styles['testimonial-section__slider-shell']} ${
+              !hasMoreThanFour
+                ? styles['testimonial-section__slider-shell--static']
+                : ''
+            }`.trim()}
+          >
+            <Slider
+              key={hasMoreThanFour ? 'carousel' : 'static'}
+              {...sliderSettings}
+            >
               {sliderTestimonials.map((testimonial, index) => (
                 <div
                   className={styles['testimonial-section__slide']}

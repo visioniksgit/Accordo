@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef, useContext } from 'react';
 import { useForm, Controller, useWatch } from 'react-hook-form';
+import UserContext from '@/helper/userContext';
 import Btn from '@/elements/buttons/Btn';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -36,6 +37,7 @@ const AddAddressForm = ({
 }) => {
   const [address, setAddress] = useState({});
   const preservedOtherAddressTypeRef = useRef('');
+  const { userData, isAuthenticated } = useContext(UserContext) || {};
   const mapsStatus = useGoogleMapsStatus();
   const mapsUnavailable = mapsStatus !== MapsStatus.READY;
   const { mutate: addCustomerAddress, isPending: isAddAddressPending } =
@@ -55,9 +57,10 @@ const AddAddressForm = ({
     control,
     handleSubmit,
     setValue,
+    getValues,
     setError,
     reset,
-    formState: { errors },
+    formState: { errors, dirtyFields },
   } = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -94,6 +97,43 @@ const AddAddressForm = ({
   useEffect(() => {
     modal !== 'edit' && setEditAddress && setEditAddress({});
   }, [modal]);
+
+  // Pre-fill user details when logged in and adding a new address
+  useEffect(() => {
+    if (modal === 'edit' || !isAuthenticated || !userData) return;
+
+    const firstName = String(userData?.firstName || userData?.first_name || '')
+      .replace(/[^a-zA-Z\s]/g, '')
+      .trim()
+      .slice(0, 25);
+    const lastName = String(userData?.lastName || userData?.last_name || '')
+      .replace(/[^a-zA-Z\s]/g, '')
+      .trim()
+      .slice(0, 25);
+    const countryCode = String(
+      userData?.countryCode || userData?.country_code || '+91'
+    );
+    const phone = String(userData?.phone || '')
+      .replace(/\D/g, '')
+      .slice(-10);
+    const email = String(userData?.email || '').trim();
+
+    if (firstName && !dirtyFields.firstName && !getValues('firstName')) {
+      setValue('firstName', firstName, { shouldValidate: true });
+    }
+    if (lastName && !dirtyFields.lastName && !getValues('lastName')) {
+      setValue('lastName', lastName, { shouldValidate: true });
+    }
+    if (countryCode && !dirtyFields.countryCode) {
+      setValue('countryCode', countryCode, { shouldValidate: true });
+    }
+    if (phone && !dirtyFields.phone && !getValues('phone')) {
+      setValue('phone', phone, { shouldValidate: true });
+    }
+    if (email && !dirtyFields.email && !getValues('email')) {
+      setValue('email', email, { shouldValidate: true });
+    }
+  }, [modal, isAuthenticated, userData, getValues, setValue]);
 
   useEffect(() => {
     if (modal !== 'edit' || !editAddress) return;
